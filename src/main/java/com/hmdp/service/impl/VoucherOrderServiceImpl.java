@@ -24,7 +24,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
@@ -204,7 +204,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
 	{
 		//5.判斷用户是否已经购买过
 		Long userId = voucherOrder.getUserId();
-		Integer count = query().eq("user_id",userId).eq("voucher_id",voucherOrder.getVoucherId()).count();
+		long count = query().eq("user_id",userId).eq("voucher_id",voucherOrder.getVoucherId()).count();
 		if(count > 0)
 		{
 			log.error("用户已经购买过");

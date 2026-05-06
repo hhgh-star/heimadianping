@@ -78,7 +78,7 @@ public class FollowServiceImpl extends ServiceImpl<FollowMapper, Follow> impleme
 		//1.获取当前用户id
 		Long userId = UserHolder.getUser().getId();
 		//2.查询用户是否关注
-		Integer count = query().eq("user_id",userId).eq("follow_user_id",followUserId).count();
+		long count = query().eq("user_id",userId).eq("follow_user_id",followUserId).count();
 		return Result.ok(count > 0);
 	}
 	
