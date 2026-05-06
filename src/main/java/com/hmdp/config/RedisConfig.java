@@ -3,27 +3,27 @@ package com.hmdp.config;
 import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
 import org.redisson.config.Config;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.util.StringUtils;
 
 /**
- * @Project hm-dianping
- * @Author 房毅鹏
- * @Create 2026-02-11 18:58:41
- * @Description
+ * Redisson 与 {@code spring.redis.*} 使用同一套地址，避免与 Lettuce 不一致。
  */
 @Configuration
-public class RedisConfig
-{
+public class RedisConfig {
+
 	@Bean
-	public RedissonClient redissonClient()
-	{
-		//创建配置类
+	public RedissonClient redissonClient(
+			@Value("${spring.data.redis.host:${spring.redis.host:localhost}}") String host,
+			@Value("${spring.data.redis.port:${spring.redis.port:6379}}") int port,
+			@Value("${spring.data.redis.password:${spring.redis.password:}}") String password) {
 		Config config = new Config();
-		//添加redis地址，这里添加了单点的地址，也可以使用config.useClusterServers()添加集群地址
-		config.useSingleServer().setAddress("redis://192.168.149.3:6379").setPassword("fyp582743");
-		//创建客户端
+		var server = config.useSingleServer().setAddress("redis://" + host + ":" + port);
+		if (StringUtils.hasText(password)) {
+			server.setPassword(password);
+		}
 		return Redisson.create(config);
 	}
-	
 }

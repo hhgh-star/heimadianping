@@ -27,6 +27,5 @@ end
 redis.call('incrby',stockkey,-1)
 --3.6 下单（保存用户）
 redis.call('sadd',orderkey,userId)
---3.7 向redis的消息队列添加订单消息
-redis.call('xadd','stream.orders','*','userId',userId,'voucherId',voucherId,'id',orderId)
+--3.7 异步下单由应用侧通过 RocketMQ 发送，不再写入 Redis Stream
 return 0

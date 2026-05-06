@@ -16,4 +16,9 @@ public interface IVoucherOrderService extends IService<VoucherOrder> {
 	Result seckillVoucher(Long voucherId);
 	
 	void createVoucherOrder(VoucherOrder voucherOrder);
+
+	/**
+	 * 异步队列（RocketMQ）消费入口：加锁并创建订单
+	 */
+	void handleAsyncSeckillOrder(VoucherOrder voucherOrder);
 }

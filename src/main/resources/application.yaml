@@ -8,20 +8,40 @@ spring:
     username: root
     password: fyp582743F
     url: jdbc:mysql://localhost:3306/hmdp?allowPublicKeyRetrieval=true&useSSL=false
-  redis:
-    host: 192.168.149.3
-    port: 6379
-    password: fyp582743
-    lettuce:
-      pool:
-        max-active: 10
-        max-idle: 10
-        min-idle: 1
-        time-between-eviction-runs: 10s
   jackson:
     default-property-inclusion: non_null # JSON处理时忽略非空字段
+  data:
+    redis:
+      host: 192.168.149.3
+      port: 6379
+      password: fyp582743
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: hmdp-voucher-order-producer
 mybatis-plus:
   type-aliases-package: com.hmdp.entity # 别名扫描包
 logging:
   level:
     com.hmdp: debug
+# 首次或需要重建向量库时 true；生产环境避免每次启动重复写入 Pinecone 可改为 false
+hmdp:
+  rag:
+    ingest-on-startup: true
+langchain4j:
+  community:
+    dashscope:
+      chat-model:
+        model-name: qwen-plus
+        api-key: sk-6c33732008c9495b84c3efaa5a9e5cf8
+      embedding-model:
+        api-key: sk-6c33732008c9495b84c3efaa5a9e5cf8
+        model-name: text-embedding-v3
+      streaming-chat-model:
+        api-key: sk-6c33732008c9495b84c3efaa5a9e5cf8
+        model-name: qwen-plus
+
+pinecone:
+  api-key: pcsk_2LL5vw_SoipfKHFBV1S94YKzasqK6SaHCvdLnvgrwmYfwuvWM74MgTdKmfVaypp2hvqAjj
+  index: hm-dianping-index
+  nameSpace: hm-dianping-namespace

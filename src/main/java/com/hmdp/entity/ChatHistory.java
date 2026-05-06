@@ -1,4 +1,4 @@
-package com.fyp.javaailangchain4j.domain;
+package com.hmdp.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
